@@ -10,7 +10,7 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
       - ./backend/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -27,10 +27,9 @@ services:
     command:
       - sh
       - -c
-      - exec redis-server /usr/local/etc/redis/redis.conf --requirepass "$$REDIS_PASSWORD"
+      - exec redis-server --requirepass "$$REDIS_PASSWORD"
     volumes:
-      - ./configs/redis.conf:/usr/local/etc/redis/redis.conf:ro
-      - ./data/redis:/data
+      - redis-data:/data
     healthcheck:
       test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping"]
       interval: 5s
@@ -84,6 +83,14 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+volumes:
+  postgres-data:
+    external: true
+    name: tutorops-postgresql-beta
+  redis-data:
+    external: true
+    name: tutorops-redis-beta
 
 networks:
   default: {}
