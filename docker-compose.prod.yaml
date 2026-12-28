@@ -1,5 +1,6 @@
 services:
   postgres:
+    container_name: tutorops-postgres
     image: postgres:17
     restart: unless-stopped
     environment:
@@ -17,6 +18,7 @@ services:
       retries: 10
 
   redis:
+    container_name: tutorops-redis
     image: redis:7-alpine
     restart: unless-stopped
     environment:
