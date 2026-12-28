@@ -1,5 +1,6 @@
 services:
   postgres:
+    container_name: tutorops-postgres-dev
     image: postgres:17
     restart: unless-stopped
     env_file:
@@ -20,6 +21,7 @@ services:
       retries: 10
 
   redis:
+    container_name: tutorops-redis-dev
     image: redis:8-alpine
     restart: unless-stopped
     environment:
@@ -37,6 +39,7 @@ services:
       retries: 10
 
   backend:
+    container_name: tutorops-backend-dev
     build:
       context: ./backend
     restart: unless-stopped
@@ -51,6 +54,7 @@ services:
         condition: service_healthy
 
   frontend:
+    container_name: tutorops-frontend-dev
     build:
       context: ./frontend
       args:
@@ -61,6 +65,7 @@ services:
       - "${NGINX_HOST_PORT:-8080}:80"
 
   backup:
+    container_name: tutorops-backup-dev
     build:
       context: .
       dockerfile: backup/Dockerfile
