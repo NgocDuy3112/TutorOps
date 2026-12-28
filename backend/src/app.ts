@@ -116,7 +116,7 @@ function parseClassPayload(
 }
 
 export function buildApp(): FastifyInstance {
-  const app = Fastify({ logger: false })
+  const app = Fastify({ logger: true })
 
   app.get("/api/students", async () => listStudents())
 
