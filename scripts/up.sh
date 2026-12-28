@@ -28,7 +28,7 @@ for volume in "${VOLUMES[@]}"; do
 done
 
 if [ -f configs/.env ]; then
-  podman compose -f "$FILE" --env-file configs/.env up -d --build "$@"
+  podman compose -f "$FILE" --env-file configs/.env up -d --build --force-recreate "$@"
 else
-  podman compose -f "$FILE" up -d --build "$@"
+  podman compose -f "$FILE" up -d --build --force-recreate "$@"
 fi
