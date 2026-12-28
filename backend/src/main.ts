@@ -10,6 +10,7 @@ import { redis } from "./db/client";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.setGlobalPrefix("api");
   app.use(cookieParser());
   app.useGlobalFilters(new HttpExceptionFilter(app.get(AppLogger)));
   app.useGlobalPipes(
