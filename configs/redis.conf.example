@@ -1,37 +1,16 @@
-########################################
-# Redis Configuration
-########################################
-
 bind 0.0.0.0
 port 6379
 protected-mode no
-
 daemonize no
 loglevel notice
-
 dir /data
 dbfilename dump.rdb
-
-# Persistence
 save 900 1
 save 300 10
 save 60 10000
 appendonly yes
 appendfilename "appendonly.aof"
 appendfsync everysec
-
-# Memory
-# maxmemory 256mb
 maxmemory-policy allkeys-lru
-
-# Connections
 timeout 0
 tcp-keepalive 300
-
-# Optional security
-# Set REDIS_PASSWORD in configs/.env, then uncomment:
-requirepass change-me
-
-# Optional: disable dangerous commands
-# rename-command FLUSHALL ""
-# rename-command FLUSHDB ""

@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_DB_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_DB_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB_NAME}
+    ports:
+      - "${POSTGRES_BETA_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command:
+      - sh
+      - -c
+      - exec redis-server --requirepass "$$REDIS_PASSWORD"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    container_name: tutorops-backend-beta
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - ./configs/.env
+    networks:
+      default: {}
+      edge-network:
+        aliases:
+          - tutorops-backend-beta
+
+  frontend:
+    container_name: tutorops-frontend-beta
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${NGINX_HOST_PORT:-8080}:80"
+    networks:
+      default: {}
+      edge-network:
+        aliases:
+          - tutorops-frontend-beta
+
+volumes:
+  postgres-data:
+    external: true
+    name: tutorops-postgresql-beta
+  redis-data:
+    external: true
+    name: tutorops-redis-beta
+
+networks:
+  default: {}
+  edge-network:
+    external: true
