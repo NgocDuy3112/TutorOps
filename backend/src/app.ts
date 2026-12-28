@@ -122,7 +122,7 @@ export function buildApp(): FastifyInstance {
 
   app.get("/api/students/:id", async (request, reply) => {
     const { id } = request.params as { id: string }
-    const student = getStudent(id)
+    const student = await getStudent(id)
     if (!student) {
       return reply.code(404).send({ message: "Không tìm thấy học sinh." })
     }
@@ -133,7 +133,7 @@ export function buildApp(): FastifyInstance {
 
   app.get("/api/tutors/:id", async (request, reply) => {
     const { id } = request.params as { id: string }
-    const tutor = getTutor(id)
+    const tutor = await getTutor(id)
     if (!tutor) {
       return reply.code(404).send({ message: "Không tìm thấy gia sư." })
     }
@@ -144,7 +144,7 @@ export function buildApp(): FastifyInstance {
 
   app.get("/api/classes/:id", async (request, reply) => {
     const { id } = request.params as { id: string }
-    const classItem = getClass(id)
+    const classItem = await getClass(id)
     if (!classItem) {
       return reply.code(404).send({ message: "Không tìm thấy lớp." })
     }
@@ -154,10 +154,13 @@ export function buildApp(): FastifyInstance {
   app.post("/api/classes", async (request, reply) => {
     try {
       const payload = parseClassPayload(request.body, false)
-      const created = createClass(payload)
+      const created = await createClass(payload)
       return reply.code(201).send(created)
     } catch (error) {
       if (error instanceof BadRequestError) {
+        return reply.code(400).send({ message: error.message })
+      }
+      if (error instanceof Error) {
         return reply.code(400).send({ message: error.message })
       }
       throw error
@@ -168,13 +171,16 @@ export function buildApp(): FastifyInstance {
     const { id } = request.params as { id: string }
     try {
       const payload = parseClassPayload(request.body, true)
-      const updated = updateClass(id, payload)
+      const updated = await updateClass(id, payload)
       if (!updated) {
         return reply.code(404).send({ message: "Không tìm thấy lớp." })
       }
       return updated
     } catch (error) {
       if (error instanceof BadRequestError) {
+        return reply.code(400).send({ message: error.message })
+      }
+      if (error instanceof Error) {
         return reply.code(400).send({ message: error.message })
       }
       throw error
@@ -188,7 +194,7 @@ export function buildApp(): FastifyInstance {
 
   app.post("/api/sessions/:id/cancel", async (request, reply) => {
     const { id } = request.params as { id: string }
-    const session = cancelSession(id)
+    const session = await cancelSession(id)
     if (!session) {
       return reply.code(404).send({ message: "Không tìm thấy buổi học." })
     }

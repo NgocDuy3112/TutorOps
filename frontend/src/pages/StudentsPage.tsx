@@ -73,7 +73,7 @@ function StudentsPage() {
               </ItemMedia>
               <ItemContent>
                 <ItemTitle>{fullName(student)}</ItemTitle>
-                <ItemDescription>{student.email}</ItemDescription>
+                <ItemDescription>{student.email || student.phone || "—"}</ItemDescription>
               </ItemContent>
               <Badge
                 variant={

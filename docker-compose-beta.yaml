@@ -40,6 +40,9 @@ services:
     restart: unless-stopped
     env_file:
       - ./configs/.env
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       default: {}
       edge-network:
