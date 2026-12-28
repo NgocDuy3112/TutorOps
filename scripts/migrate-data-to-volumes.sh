@@ -5,6 +5,10 @@ cd "$(dirname "$0")/.."
 ENV_NAME="${1:-prod}"
 DATA_DIR="${DATA_DIR:-$PWD/data}"
 HELPER_IMAGE="${HELPER_IMAGE:-alpine:3}"
+FORCE="${FORCE:-0}"
+if [ "${2:-}" = "--force" ]; then
+  FORCE=1
+fi
 
 case "$ENV_NAME" in
   prod)
@@ -16,7 +20,7 @@ case "$ENV_NAME" in
     REDIS_VOL=tutorops-redis-beta
     ;;
   *)
-    echo "Cách dùng: $0 [prod|beta]" >&2
+    echo "Cách dùng: $0 [prod|beta] [--force]" >&2
     exit 1
     ;;
 esac
@@ -34,6 +38,11 @@ volume_is_empty() {
   local first
   first="$(podman run --rm -v "$volume:/target" "$HELPER_IMAGE" sh -c 'ls -A /target 2>/dev/null | head -n 1')"
   [ -z "$first" ]
+}
+
+clear_volume() {
+  local volume="$1"
+  podman run --rm -v "$volume:/target" "$HELPER_IMAGE" sh -c 'find /target -mindepth 1 -maxdepth 1 -exec rm -rf {} +'
 }
 
 copy_dir_to_volume() {
@@ -54,8 +63,13 @@ copy_dir_to_volume() {
   fi
 
   if ! volume_is_empty "$volume"; then
-    echo "Bỏ qua $label: volume $volume đã có dữ liệu (không ghi đè)"
-    return
+    if [ "$FORCE" = "1" ]; then
+      echo "Đang xoá dữ liệu cũ trong volume $volume..."
+      clear_volume "$volume"
+    else
+      echo "Bỏ qua $label: volume $volume đã có dữ liệu (dùng --force để ghi đè)"
+      return
+    fi
   fi
 
   echo "Đang chép $source_dir -> $volume ($label)..."
@@ -70,7 +84,12 @@ copy_dir_to_volume() {
 echo "Nguồn dữ liệu: $DATA_DIR"
 echo "Đích: $ENV_NAME ($PG_VOL, $REDIS_VOL)"
 
-copy_dir_to_volume "$DATA_DIR/postgres" "$PG_VOL" "postgres"
+PG_SRC="$DATA_DIR/postgresql"
+if [ ! -d "$PG_SRC" ]; then
+  PG_SRC="$DATA_DIR/postgres"
+fi
+
+copy_dir_to_volume "$PG_SRC" "$PG_VOL" "postgres"
 copy_dir_to_volume "$DATA_DIR/redis" "$REDIS_VOL" "redis"
 
 echo "Dữ liệu gốc trong $DATA_DIR vẫn được giữ nguyên."
