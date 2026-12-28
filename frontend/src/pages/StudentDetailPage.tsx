@@ -71,7 +71,7 @@ function StudentDetailPage() {
         <CardContent className="grid gap-4 text-sm sm:grid-cols-2">
           <div>
             <p className="text-muted-foreground">Email</p>
-            <p className="mt-0.5">{student.email}</p>
+            <p className="mt-0.5">{student.email || "—"}</p>
           </div>
           <div>
             <p className="text-muted-foreground">Điện thoại</p>
