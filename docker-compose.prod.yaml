@@ -1,5 +1,6 @@
 services:
   postgres:
+    container_name: tutorops-postgres
     image: postgres:17
     restart: unless-stopped
     environment:
@@ -9,7 +10,7 @@ services:
     ports:
       - "${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
       - ./backend/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -18,6 +19,7 @@ services:
       retries: 10
 
   redis:
+    container_name: tutorops-redis
     image: redis:7-alpine
     restart: unless-stopped
     environment:
@@ -25,10 +27,9 @@ services:
     command:
       - sh
       - -c
-      - exec redis-server /usr/local/etc/redis/redis.conf --requirepass "$$REDIS_PASSWORD"
+      - exec redis-server --requirepass "$$REDIS_PASSWORD"
     volumes:
-      - ./configs/redis.conf:/usr/local/etc/redis/redis.conf:ro
-      - ./data/redis:/data
+      - redis-data:/data
     healthcheck:
       test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping"]
       interval: 5s
@@ -36,6 +37,7 @@ services:
       retries: 10
 
   backend:
+    container_name: tutorops-backend
     build:
       context: ./backend
     restart: unless-stopped
@@ -53,6 +55,7 @@ services:
           - tutorops-backend
 
   frontend:
+    container_name: tutorops-frontend
     build:
       context: ./frontend
       args:
@@ -68,6 +71,7 @@ services:
           - tutorops-frontend
 
   backup:
+    container_name: tutorops-backup
     build:
       context: .
       dockerfile: backup/Dockerfile
@@ -80,6 +84,14 @@ services:
       postgres:
         condition: service_healthy
 
+
+volumes:
+  postgres-data:
+    external: true
+    name: tutorops-postgresql
+  redis-data:
+    external: true
+    name: tutorops-redis
 
 networks:
   default: {}
