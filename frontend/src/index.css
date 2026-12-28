@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
@@ -49,30 +48,30 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --background: oklch(0.985 0.004 260);
+    --foreground: oklch(0.2 0.02 265);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.2 0.02 265);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.2 0.02 265);
+    --primary: oklch(0.55 0.18 275);
     --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --secondary: oklch(0.96 0.012 270);
+    --secondary-foreground: oklch(0.32 0.04 270);
+    --muted: oklch(0.96 0.006 270);
+    --muted-foreground: oklch(0.5 0.02 270);
+    --accent: oklch(0.95 0.022 275);
+    --accent-foreground: oklch(0.36 0.08 275);
+    --destructive: oklch(0.58 0.22 25);
+    --border: oklch(0.91 0.01 270);
+    --input: oklch(0.9 0.01 270);
+    --ring: oklch(0.6 0.15 275);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --radius: 0.875rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
@@ -120,11 +119,43 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100dvh;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .pb-safe-nav {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.375rem);
+  }
+}
+
+@media (max-width: 639px) {
+  [data-slot="button"]:not(.size-8):not(.size-7):not(.size-9):not(.size-6) {
+    min-height: 2.5rem;
+  }
+  [data-slot="input"],
+  [data-slot="select-trigger"] {
+    min-height: 2.5rem;
+  }
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select-trigger"] {
+    font-size: 16px;
+  }
+  [data-slot="dialog-content"] {
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
 }
