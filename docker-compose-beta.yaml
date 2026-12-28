@@ -1,6 +1,5 @@
 services:
   postgres:
-    container_name: tutorops-postgres-beta
     image: postgres:17
     restart: unless-stopped
     environment:
@@ -8,10 +7,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_DB_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB_NAME}
     ports:
-      - "5433:5432"
+      - "${POSTGRES_BETA_HOST_PORT:-5433}:5432"
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
-      - ./backend/migrations:/docker-entrypoint-initdb.d:ro
+      - postgres-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
@@ -19,7 +17,6 @@ services:
       retries: 10
 
   redis:
-    container_name: tutorops-redis-beta
     image: redis:7-alpine
     restart: unless-stopped
     environment:
@@ -27,10 +24,9 @@ services:
     command:
       - sh
       - -c
-      - exec redis-server /usr/local/etc/redis/redis.conf --requirepass "$$REDIS_PASSWORD"
+      - exec redis-server --requirepass "$$REDIS_PASSWORD"
     volumes:
-      - ./configs/redis.conf:/usr/local/etc/redis/redis.conf:ro
-      - ./data/redis:/data
+      - redis-data:/data
     healthcheck:
       test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping"]
       interval: 5s
@@ -44,11 +40,6 @@ services:
     restart: unless-stopped
     env_file:
       - ./configs/.env
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
     networks:
       default: {}
       edge-network:
@@ -60,9 +51,10 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_API_URL: /api
-        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+        VITE_API_URL: ${VITE_API_URL:-/api}
     restart: unless-stopped
+    depends_on:
+      - backend
     ports:
       - "${NGINX_HOST_PORT:-8080}:80"
     networks:
@@ -71,19 +63,13 @@ services:
         aliases:
           - tutorops-frontend-beta
 
-  backup:
-    container_name: tutorops-backup-beta
-    build:
-      context: .
-      dockerfile: backup/Dockerfile
-    restart: unless-stopped
-    env_file:
-      - ./configs/.env
-    environment:
-      POSTGRES_DB_HOST: ${POSTGRES_DB_HOST}
-    depends_on:
-      postgres:
-        condition: service_healthy
+volumes:
+  postgres-data:
+    external: true
+    name: tutorops-postgresql-beta
+  redis-data:
+    external: true
+    name: tutorops-redis-beta
 
 networks:
   default: {}
