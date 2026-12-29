@@ -80,7 +80,7 @@ export function AuthForm({ mode, onSuccess }: AuthFormProps) {
         )}
       </div>
 
-      <div className="safe-bottom mt-auto space-y-3 pb-2 pt-8">
+      <div className="mt-auto space-y-3 pt-8 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <Button disabled={loading} className="min-h-12 w-full rounded-2xl">
           {loading
             ? isLogin

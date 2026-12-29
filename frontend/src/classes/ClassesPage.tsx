@@ -12,8 +12,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { EmptyState } from "@/components/EmptyState";
-import { Fab } from "@/components/Fab";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { formatVnd } from "../lib/format";
 import { MobileShell } from "../layout/MobileShell";
 import { PageHeader } from "../layout/PageHeader";
@@ -72,7 +78,14 @@ export function ClassesPage() {
   return (
     <MobileShell>
       <PageHeader title="Lớp" action={<UserAvatar />} />
-      <Fab onClick={() => navigate("/classes/new")} label="Tạo lớp" />
+      <Button
+        type="button"
+        onClick={() => navigate("/classes/new")}
+        aria-label="Tạo lớp"
+        className="fixed bottom-24 right-4 z-30 grid size-14 place-items-center rounded-full shadow-lg shadow-primary/30 sm:bottom-6 sm:right-6"
+      >
+        <Plus size={24} aria-hidden />
+      </Button>
       <main className="mx-auto max-w-6xl px-4 py-6">
         {classes.length > 0 && (
           <div className="relative mb-4 flex items-center gap-2">
@@ -104,23 +117,33 @@ export function ClassesPage() {
             Đang tải...
           </p>
         ) : classes.length === 0 ? (
-          <EmptyState
-            icon={<BookOpenCheck size={28} />}
-            title="Chưa có lớp nào"
-            description="Tạo lớp để nhóm học sinh lại, đặt đơn giá mặc định và quản lý dễ dàng hơn."
-            action={
+          <Empty className="rounded-3xl border border-dashed px-6 py-12">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <BookOpenCheck className="size-7" />
+              </EmptyMedia>
+              <EmptyTitle>Chưa có lớp nào</EmptyTitle>
+              <EmptyDescription>
+                Tạo lớp để nhóm học sinh lại, đặt đơn giá mặc định và quản lý dễ dàng hơn.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
               <Button className="min-h-11 rounded-2xl" onClick={() => navigate("/classes/new")}>
                 <Plus size={16} />
                 Tạo lớp
               </Button>
-            }
-          />
+            </EmptyContent>
+          </Empty>
         ) : filteredClasses.length === 0 ? (
-          <EmptyState
-            icon={<BookOpenCheck size={28} />}
-            title="Không tìm thấy"
-            description="Thử từ khóa khác."
-          />
+          <Empty className="rounded-3xl border border-dashed px-6 py-12">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <BookOpenCheck className="size-7" />
+              </EmptyMedia>
+              <EmptyTitle>Không tìm thấy</EmptyTitle>
+              <EmptyDescription>Thử từ khóa khác.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filteredClasses.map((item) => (

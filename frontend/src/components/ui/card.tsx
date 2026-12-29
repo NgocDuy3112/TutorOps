@@ -8,7 +8,7 @@ export const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "motion-card rounded-xl border bg-card text-card-foreground shadow-sm transition-shadow duration-200 hover:shadow-md",
+      "animate-in fade-in-0 slide-in-from-bottom-1 rounded-xl border bg-card text-card-foreground shadow-sm duration-200 transition-shadow hover:shadow-md",
       className,
     )}
     {...props}

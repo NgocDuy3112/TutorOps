@@ -31,7 +31,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import { EmptyState } from "@/components/EmptyState";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import { formatMonthLabel, formatVnd, monthKey } from "../lib/format";
 import { MobileShell } from "../layout/MobileShell";
@@ -332,17 +338,29 @@ export function TuitionPage() {
             )}
 
             {rows.length === 0 ? (
-              <EmptyState
-                icon={<CalendarX2 size={28} />}
-                title="Tháng này chưa có buổi dạy nào"
-                description="Ghi nhận buổi dạy trong tháng để hệ thống tự tính học phí. Bạn có thể ghi nhận thanh toán khi nhận tiền từ phụ huynh."
-              />
+              <Empty className="rounded-3xl border border-dashed px-6 py-12">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <CalendarX2 className="size-7" />
+                  </EmptyMedia>
+                  <EmptyTitle>Tháng này chưa có buổi dạy nào</EmptyTitle>
+                  <EmptyDescription>
+                    Ghi nhận buổi dạy trong tháng để hệ thống tự tính học phí. Bạn có thể ghi nhận thanh toán khi nhận tiền từ phụ huynh.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
             ) : filteredRows.length === 0 ? (
-              <EmptyState
-                icon={<SearchX size={28} />}
-                title="Không tìm thấy"
-                description="Thử thay đổi từ khóa tìm hoặc bộ lọc để xem kết quả khác."
-              />
+              <Empty className="rounded-3xl border border-dashed px-6 py-12">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <SearchX className="size-7" />
+                  </EmptyMedia>
+                  <EmptyTitle>Không tìm thấy</EmptyTitle>
+                  <EmptyDescription>
+                    Thử thay đổi từ khóa tìm hoặc bộ lọc để xem kết quả khác.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
             ) : (
               <div className="space-y-2">
                 {filteredRows.map((row) => (

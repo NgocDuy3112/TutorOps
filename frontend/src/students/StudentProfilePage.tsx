@@ -26,7 +26,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { EmptyState } from "@/components/EmptyState";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { formatVnd } from "../lib/format";
 import { MobileShell } from "../layout/MobileShell";
 import { EditStudentSheet } from "./EditStudentSheet";
@@ -291,11 +297,17 @@ export function StudentProfilePage({ studentId }: { studentId: string }) {
           </CardHeader>
           <CardContent className="p-5">
             {studentAssignments.length === 0 ? (
-              <EmptyState
-                icon={<BookOpenCheck size={24} />}
-                title="Chưa có bài tập"
-                description="Bài tập sẽ hiển thị ở đây khi giáo viên giao."
-              />
+              <Empty className="rounded-3xl border border-dashed px-6 py-12">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <BookOpenCheck className="size-7" />
+                  </EmptyMedia>
+                  <EmptyTitle>Chưa có bài tập</EmptyTitle>
+                  <EmptyDescription>
+                    Bài tập sẽ hiển thị ở đây khi giáo viên giao.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
             ) : (
               <div className="space-y-2">
                 {studentAssignments.map((item) => {

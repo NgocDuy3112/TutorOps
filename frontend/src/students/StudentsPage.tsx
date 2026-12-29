@@ -20,8 +20,14 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { EmptyState } from "@/components/EmptyState";
-import { Fab } from "@/components/Fab";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import { MobileShell } from "../layout/MobileShell";
 import { PageHeader } from "../layout/PageHeader";
@@ -123,7 +129,14 @@ export function StudentsPage() {
   return (
     <MobileShell>
       <PageHeader title="Học sinh" action={<UserAvatar />} />
-      <Fab onClick={() => navigate("/students/new")} label="Thêm học sinh" />
+      <Button
+        type="button"
+        onClick={() => navigate("/students/new")}
+        aria-label="Thêm học sinh"
+        className="fixed bottom-24 right-4 z-30 grid size-14 place-items-center rounded-full shadow-lg shadow-primary/30 sm:bottom-6 sm:right-6"
+      >
+        <Plus size={24} aria-hidden />
+      </Button>
       <main className="mx-auto max-w-6xl px-4 py-6">
         <div className="relative mb-4 flex items-center gap-2">
           <div className="relative min-w-0 flex-1">
@@ -236,23 +249,35 @@ function StudentsGrid({
 }) {
   if (students.length === 0) {
     return hasAnyStudents ? (
-      <EmptyState
-        icon={<UserRound size={28} />}
-        title="Không tìm thấy"
-        description="Thử đổi từ khóa tìm kiếm hoặc bộ lọc lớp."
-      />
+      <Empty className="rounded-3xl border border-dashed px-6 py-12">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <UserRound className="size-7" />
+          </EmptyMedia>
+          <EmptyTitle>Không tìm thấy</EmptyTitle>
+          <EmptyDescription>
+            Thử đổi từ khóa tìm kiếm hoặc bộ lọc lớp.
+          </EmptyDescription>
+        </EmptyHeader>
+      </Empty>
     ) : (
-      <EmptyState
-        icon={<UserPlus size={28} />}
-        title="Chưa có học sinh"
-        description="Thêm học sinh để bắt đầu quản lý lớp học, ghi nhận buổi dạy và theo dõi học phí."
-        action={
+      <Empty className="rounded-3xl border border-dashed px-6 py-12">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <UserPlus className="size-7" />
+          </EmptyMedia>
+          <EmptyTitle>Chưa có học sinh</EmptyTitle>
+          <EmptyDescription>
+            Thêm học sinh để bắt đầu quản lý lớp học, ghi nhận buổi dạy và theo dõi học phí.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
           <Button className="min-h-11 rounded-2xl" onClick={onAdd}>
             <Plus size={16} />
             Thêm học sinh
           </Button>
-        }
-      />
+        </EmptyContent>
+      </Empty>
     );
   }
 

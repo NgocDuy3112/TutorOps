@@ -10,7 +10,7 @@ export function MobileShell({ children }: MobileShellProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 sm:flex">
       <DesktopSidebar />
-      <div className="motion-page min-h-screen min-w-0 flex-1 pb-20 sm:pb-0">
+      <div className="animate-in fade-in-0 min-h-screen min-w-0 flex-1 pb-20 duration-200 sm:pb-0">
         {children}
       </div>
       <TeacherBottomNavigation />
@@ -67,7 +67,7 @@ function TeacherBottomNavigation() {
   const { pathname } = useLocation();
 
   return (
-    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t bg-white/95 px-1 py-2 backdrop-blur sm:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-20 border-t bg-white/95 px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
       {/* auto-cols-fr: one equal column per item, adapts when tabs are added/removed */}
       <div className="mx-auto grid max-w-lg grid-flow-col auto-cols-fr">
         {navigationItems.map((item) => {

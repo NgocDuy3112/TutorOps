@@ -32,7 +32,14 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { EmptyState } from "@/components/EmptyState";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { formatDeadline, formatVnd } from "../lib/format";
 import { MobileShell } from "../layout/MobileShell";
 import { EditAssignmentSheet } from "../assignments/EditAssignmentSheet";
@@ -297,11 +304,17 @@ export function ClassDetailPage() {
                     />
                   ))
                 ) : (
-                  <EmptyState
-                    icon={<FileText size={24} />}
-                    title="Chưa có bài tập"
-                    description="Giao bài tập cho lớp này với deadline rõ ràng."
-                    action={
+                  <Empty className="rounded-3xl border border-dashed px-6 py-12">
+                    <EmptyHeader>
+                      <EmptyMedia variant="icon">
+                        <FileText className="size-7" />
+                      </EmptyMedia>
+                      <EmptyTitle>Chưa có bài tập</EmptyTitle>
+                      <EmptyDescription>
+                        Giao bài tập cho lớp này với deadline rõ ràng.
+                      </EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
                       <Button
                         className="min-h-11 rounded-2xl"
                         onClick={() =>
@@ -311,8 +324,8 @@ export function ClassDetailPage() {
                         <Plus size={16} />
                         Tạo bài tập
                       </Button>
-                    }
-                  />
+                    </EmptyContent>
+                  </Empty>
                 )}
               </div>
             </section>
@@ -355,11 +368,17 @@ export function ClassDetailPage() {
                     </Card>
                   ))
                 ) : (
-                  <EmptyState
-                    icon={<UserPlus size={24} />}
-                    title="Lớp chưa có học sinh"
-                    description="Thêm học sinh để bắt đầu quản lý buổi dạy và học phí của lớp."
-                    action={
+                  <Empty className="rounded-3xl border border-dashed px-6 py-12">
+                    <EmptyHeader>
+                      <EmptyMedia variant="icon">
+                        <UserPlus className="size-7" />
+                      </EmptyMedia>
+                      <EmptyTitle>Lớp chưa có học sinh</EmptyTitle>
+                      <EmptyDescription>
+                        Thêm học sinh để bắt đầu quản lý buổi dạy và học phí của lớp.
+                      </EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
                       <Button
                         className="min-h-11 rounded-2xl"
                         onClick={() => setAddOpen(true)}
@@ -367,8 +386,8 @@ export function ClassDetailPage() {
                         <UserPlus size={16} />
                         Thêm học sinh
                       </Button>
-                    }
-                  />
+                    </EmptyContent>
+                  </Empty>
                 )}
               </div>
               {addOpen && (

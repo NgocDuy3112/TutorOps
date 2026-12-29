@@ -314,7 +314,7 @@ export function AssignmentFormPage() {
               </CardContent>
             </Card>
 
-            <div className="safe-bottom sticky bottom-0 -mx-4 border-t bg-white/95 p-4 backdrop-blur sm:mx-0 sm:rounded-3xl sm:border">
+            <div className="sticky bottom-0 -mx-4 border-t bg-white/95 p-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur sm:mx-0 sm:rounded-3xl sm:border">
               {error && (
                 <p
                   role="alert"

@@ -13,7 +13,7 @@ export const SheetOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-slate-900/40 data-[state=open]:animate-overlay-in data-[state=closed]:animate-overlay-out",
+      "fixed inset-0 z-50 bg-slate-900/40 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
       className,
     )}
     {...props}
@@ -95,7 +95,7 @@ export const SheetContent = React.forwardRef<
         }}
         onOpenAutoFocus={(e) => e.preventDefault()}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-3xl bg-background shadow-lg data-[state=open]:animate-sheet-in data-[state=closed]:animate-sheet-out sm:inset-x-auto sm:right-0 sm:bottom-0 sm:top-0 sm:w-full sm:max-w-md sm:rounded-l-3xl sm:rounded-tr-none",
+          "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-3xl bg-background shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom data-[state=open]:duration-300 sm:inset-x-auto sm:right-0 sm:bottom-0 sm:top-0 sm:w-full sm:max-w-md sm:rounded-l-3xl sm:rounded-tr-none sm:data-[state=open]:slide-in-from-right sm:data-[state=closed]:slide-out-to-right",
           isDragging && "transition-none",
           className,
         )}
